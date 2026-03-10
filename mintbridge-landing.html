@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MintBridge — Where Capital Meets Access</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #F5C400;
+    --gold-dim: #C49A00;
+    --gold-bright: #FFD700;
+    --black: #080808;
+    --dark: #0E0E0E;
+    --dark2: #141414;
+    --dark3: #1A1A1A;
+    --white: #FAFAFA;
+    --muted: #888;
+    --border: rgba(245,196,0,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.3;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,8,8,0.85);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    width: 36px; height: 36px;
+    background: var(--gold);
+    display: grid;
+    place-items: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--black);
+    letter-spacing: 0;
+    clip-path: polygon(10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%, 0% 10%);
+  }
+
+  .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--gold);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    padding: 10px 24px;
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+    font-size: 12px !important;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700 !important;
+    transition: all 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold) !important;
+    color: var(--black) !important;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 48px 80px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* Geometric shapes matching logo */
+  .geo-shape {
+    position: absolute;
+    background: var(--gold);
+    opacity: 0.06;
+  }
+
+  .geo-1 {
+    width: 600px; height: 600px;
+    top: -150px; right: -100px;
+    clip-path: polygon(30% 0%, 100% 0%, 100% 70%, 70% 100%, 0% 100%, 0% 30%);
+    animation: geoFloat 8s ease-in-out infinite;
+  }
+
+  .geo-2 {
+    width: 400px; height: 400px;
+    bottom: -100px; right: 200px;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    opacity: 0.04;
+    animation: geoFloat 10s ease-in-out infinite reverse;
+  }
+
+  .geo-3 {
+    width: 200px; height: 200px;
+    top: 40%; left: 55%;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%);
+    opacity: 0.08;
+    animation: geoFloat 6s ease-in-out infinite;
+  }
+
+  @keyframes geoFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(3deg); }
+  }
+
+  .gold-glow {
+    position: absolute;
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(245,196,0,0.06) 0%, transparent 70%);
+    top: 50%; right: -200px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .eyebrow-line {
+    width: 32px; height: 1px;
+    background: var(--gold);
+  }
+
+  .eyebrow-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 10vw, 130px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 28px 0 44px;
+    max-width: 480px;
+    font-weight: 400;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 16px 36px;
+    background: var(--gold);
+    color: var(--black);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 800;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(245,196,0,0.3);
+  }
+
+  .btn-secondary {
+    padding: 16px 36px;
+    border: 1px solid rgba(245,196,0,0.4);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    background: rgba(245,196,0,0.08);
+    transform: translateY(-2px);
+  }
+
+  .arrow {
+    font-size: 16px;
+    transition: transform 0.2s;
+  }
+
+  .btn-primary:hover .arrow,
+  .btn-secondary:hover .arrow { transform: translateX(4px); }
+
+  /* STATS BAR */
+  .stats-bar {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--dark2);
+    padding: 28px 48px;
+    display: flex;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .stat-item {
+    flex: 1;
+    padding: 0 40px 0 0;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-item:first-child { padding-left: 0; }
+  .stat-item:last-child { border-right: none; padding-right: 0; padding-left: 40px; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* HOW IT WORKS */
+  .section {
+    padding: 100px 48px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 64px;
+    gap: 24px;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .section-label span {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 0.95;
+    letter-spacing: 1px;
+  }
+
+  /* STEPS */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+
+  .step {
+    padding: 48px 40px;
+    border-right: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .step:last-child { border-right: none; }
+
+  .step::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+
+  .step:hover::before { width: 100%; }
+  .step:hover { background: var(--dark2); }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: rgba(245,196,0,0.08);
+    line-height: 1;
+    position: absolute;
+    top: 20px; right: 24px;
+    letter-spacing: 0;
+    transition: color 0.3s;
+  }
+
+  .step:hover .step-num { color: rgba(245,196,0,0.15); }
+
+  .step-icon {
+    width: 44px; height: 44px;
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    margin-bottom: 24px;
+    font-size: 18px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .step:hover .step-icon {
+    border-color: var(--gold);
+    background: rgba(245,196,0,0.08);
+  }
+
+  .step h3 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+
+  .step p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  /* ROLES */
+  .roles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .role-card {
+    padding: 48px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .role-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(245,196,0,0.04) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .role-card:hover::after { opacity: 1; }
+  .role-card:hover {
+    border-color: rgba(245,196,0,0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(245,196,0,0.1);
+  }
+
+  .role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: rgba(245,196,0,0.1);
+    border: 1px solid rgba(245,196,0,0.2);
+    margin-bottom: 32px;
+  }
+
+  .role-badge span {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .role-badge-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .role-card h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    letter-spacing: 1px;
+    line-height: 0.95;
+    margin-bottom: 16px;
+  }
+
+  .role-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 340px;
+    margin-bottom: 36px;
+  }
+
+  .role-features {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+
+  .role-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: rgba(250,250,250,0.7);
+  }
+
+  .role-feature::before {
+    content: '';
+    width: 4px; height: 4px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .role-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .role-link .arrow { transition: transform 0.2s; }
+  .role-card:hover .role-link .arrow { transform: translateX(6px); }
+
+  /* DEAL EXAMPLE */
+  .deal-section {
+    background: var(--dark2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .deal-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .deal-info {
+    padding: 80px 48px;
+    border-right: 1px solid var(--border);
+  }
+
+  .deal-preview {
+    padding: 80px 48px;
+  }
+
+  .deal-card {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    padding: 32px;
+    position: relative;
+  }
+
+  .deal-card::before {
+    content: 'LIVE DEAL';
+    position: absolute;
+    top: -1px; right: 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    background: var(--gold);
+    color: var(--black);
+    padding: 4px 10px;
+    font-weight: 500;
+  }
+
+  .deal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    padding-top: 8px;
+  }
+
+  .deal-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  .deal-chain {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.05);
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+  }
+
+  .deal-terms {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .deal-term {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .deal-term-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .deal-term-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 1px;
+  }
+
+  .deal-parties {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .party {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .party-avatar {
+    width: 28px; height: 28px;
+    background: rgba(245,196,0,0.15);
+    border: 1px solid rgba(245,196,0,0.3);
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+  }
+
+  .party-vs {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .party-vs::after {
+    content: 'X';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+    background: var(--dark3);
+    padding: 0 8px;
+  }
+
+  .deal-score {
+    display: flex;
+    gap: 3px;
+    margin-top: 3px;
+  }
+
+  .score-dot {
+    width: 5px; height: 5px;
+    background: var(--gold);
+    opacity: 0.3;
+  }
+
+  .score-dot.active { opacity: 1; }
+
+  /* TRUST */
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+
+  .trust-item {
+    padding: 40px 32px;
+    border-right: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+
+  .trust-item:last-child { border-right: none; }
+  .trust-item:hover { background: var(--dark2); }
+
+  .trust-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .trust-item h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 0.3px;
+  }
+
+  .trust-item p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* CTA BOTTOM */
+  .final-cta {
+    padding: 120px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta::before {
+    content: 'MINTBRIDGE';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(100px, 20vw, 280px);
+    color: rgba(245,196,0,0.025);
+    letter-spacing: 10px;
+    white-space: nowrap;
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .final-cta h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 88px);
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .final-cta p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .final-cta .cta-group {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    flex-wrap: wrap;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .footer-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: rgba(136,136,136,0.6);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: rgba(245,196,0,0.3); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.25s; }
+  .delay-3 { animation-delay: 0.4s; }
+  .delay-4 { animation-delay: 0.55s; }
+
+  /* TICKER */
+  .ticker {
+    background: var(--gold);
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-flex;
+    gap: 0;
+    animation: ticker 20s linear infinite;
+  }
+
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--black);
+    padding: 0 32px;
+  }
+
+  .ticker-sep {
+    color: rgba(0,0,0,0.4);
+    padding: 0;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .stats-bar { padding: 24px; flex-wrap: wrap; }
+    .stat-item { padding: 16px 0; border-right: none; border-bottom: 1px solid var(--border); }
+    .stat-item:last-child { border-bottom: none; }
+    .section { padding: 64px 24px; }
+    .steps { grid-template-columns: 1fr; }
+    .step { border-right: none; border-bottom: 1px solid var(--border); }
+    .step:last-child { border-bottom: none; }
+    .roles { grid-template-columns: 1fr; }
+    .deal-inner { grid-template-columns: 1fr; }
+    .deal-info { border-right: none; border-bottom: 1px solid var(--border); padding: 48px 24px; }
+    .deal-preview { padding: 48px 24px; }
+    .trust-grid { grid-template-columns: 1fr 1fr; }
+    .trust-item:nth-child(2) { border-right: none; }
+    .trust-item:nth-child(3) { border-right: 1px solid var(--border); }
+    .final-cta { padding: 80px 24px; }
+    footer { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">MB</div>
+    <div class="logo-text">MintBridge</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#deals">Explore Deals</a></li>
+    <li><a href="#trust">Trust Layer</a></li>
+    <li><a href="#" class="nav-cta">Launch App</a></li>
+  </ul>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker" style="margin-top: 80px;">
+  <div class="ticker-inner">
+    <span class="ticker-item">Capital Meets Access</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Structured Deals</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">On-Chain Escrow</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Verified Partners</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Fair Profit Split</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Zero Trust Required</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <!-- repeat -->
+    <span class="ticker-item">Capital Meets Access</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Structured Deals</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">On-Chain Escrow</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Verified Partners</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Fair Profit Split</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Zero Trust Required</span>
+    <span class="ticker-item ticker-sep">◆</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="geo-shape geo-1"></div>
+    <div class="geo-shape geo-2"></div>
+    <div class="geo-shape geo-3"></div>
+    <div class="gold-glow"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow fade-up">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Web3 Launch Infrastructure</span>
+    </div>
+    <h1 class="fade-up delay-1">
+      Where
+      <span>Capital</span>
+      Meets Access
+    </h1>
+    <p class="hero-sub fade-up delay-2">
+      Stop missing launches. Stop risking DMs. MintBridge connects whitelist holders with capital providers through structured, on-chain protected deals — with clear terms and automatic profit splits.
+    </p>
+    <div class="hero-ctas fade-up delay-3">
+      <a href="#" class="btn-primary">I Have Capital <span class="arrow">→</span></a>
+      <a href="#" class="btn-secondary">I Have Whitelist <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">$2.4M</div>
+    <div class="stat-label">Capital Deployed</div>
+  </div>
+  <div class="stat-item" style="padding-left: 40px;">
+    <div class="stat-num">847</div>
+    <div class="stat-label">Deals Completed</div>
+  </div>
+  <div class="stat-item" style="padding-left: 40px;">
+    <div class="stat-num">98.2%</div>
+    <div class="stat-label">Completion Rate</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">0</div>
+    <div class="stat-label">Unresolved Disputes</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="section-header">
+    <div>
+      <div class="section-label"><span>Process</span></div>
+      <h2 class="section-title">Three Steps.<br>One Deal.</h2>
+    </div>
+    <p style="color: var(--muted); font-size: 14px; max-width: 300px; text-align: right; line-height: 1.7;">
+      Every deal is structured end-to-end. No ambiguity, no blind trust — just clear terms and on-chain execution.
+    </p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">📋</div>
+      <h3>Post or Join a Deal</h3>
+      <p>Capital providers post what they're looking for. Whitelist holders post their access. Both sides discover each other through a structured marketplace — not Telegram DMs.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">⚡</div>
+      <h3>Execute the Launch</h3>
+      <p>Once terms are agreed, funds lock into escrow. The access holder mints. Every step is tracked, timestamped, and visible to both parties. No ghosting possible.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">⚖️</div>
+      <h3>Split Profits Fairly</h3>
+      <p>Settlement is automatic. Pre-agreed splits execute on-chain. No negotiation after the fact, no disputes about who gets what. The contract handles it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section class="section" id="roles" style="padding-top: 0;">
+  <div class="section-header">
+    <div>
+      <div class="section-label"><span>Roles</span></div>
+      <h2 class="section-title">Pick Your<br>Position.</h2>
+    </div>
+  </div>
+  <div class="roles">
+    <a href="#" class="role-card">
+      <div class="role-badge"><div class="role-badge-dot"></div><span>Capital Provider</span></div>
+      <h2>You Have<br>The Capital.</h2>
+      <p>Stop missing alpha because you don't have whitelist access. Fund deals with verified access holders and earn yield on every successful launch.</p>
+      <div class="role-features">
+        <div class="role-feature">Browse whitelist deals by chain, size, and split</div>
+        <div class="role-feature">Funds protected by on-chain escrow</div>
+        <div class="role-feature">Automatic profit return post-settlement</div>
+        <div class="role-feature">Partner reputation scores before commitment</div>
+      </div>
+      <div class="role-link">Start as Capital Provider <span class="arrow">→</span></div>
+    </a>
+    <a href="#" class="role-card">
+      <div class="role-badge"><div class="role-badge-dot"></div><span>Access Holder</span></div>
+      <h2>You Have<br>The Access.</h2>
+      <p>Your whitelist is valuable. Don't let it expire because you're short on capital. Partner with verified capital providers and capture the full value of your alpha.</p>
+      <div class="role-features">
+        <div class="role-feature">List your whitelist and set your split terms</div>
+        <div class="role-feature">Capital guaranteed before you mint</div>
+        <div class="role-feature">Reputation builds with every successful deal</div>
+        <div class="role-feature">No upfront capital required</div>
+      </div>
+      <div class="role-link">Start as Access Holder <span class="arrow">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- DEAL PREVIEW -->
+<section class="deal-section" id="deals">
+  <div class="deal-inner">
+    <div class="deal-info">
+      <div class="section-label"><span>Deal Structure</span></div>
+      <h2 class="section-title" style="font-family: 'Bebas Neue'; font-size: clamp(40px,5vw,70px); line-height:0.95; margin: 16px 0 24px;">Every Deal Is A Contract.</h2>
+      <p style="color:var(--muted); font-size:14px; line-height:1.7; margin-bottom:32px; max-width:380px;">
+        No handshake deals. Every MintBridge deal includes locked terms, verified parties, and on-chain settlement. This is what infrastructure looks like.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; gap:16px; align-items:flex-start;">
+          <div style="width:2px; height:44px; background:var(--gold); flex-shrink:0; margin-top:4px;"></div>
+          <div>
+            <div style="font-size:13px; font-weight:700; margin-bottom:4px;">Capital & Access Terms</div>
+            <div style="font-size:12px; color:var(--muted); line-height:1.6;">Amount, access type, profit split, and lock period — all defined before a deal goes live.</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:16px; align-items:flex-start;">
+          <div style="width:2px; height:44px; background:var(--gold); flex-shrink:0; margin-top:4px;"></div>
+          <div>
+            <div style="font-size:13px; font-weight:700; margin-bottom:4px;">On-Chain Escrow</div>
+            <div style="font-size:12px; color:var(--muted); line-height:1.6;">Funds are locked by smart contract. Neither party can move capital without fulfilling their obligations.</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:16px; align-items:flex-start;">
+          <div style="width:2px; height:44px; background:var(--gold); flex-shrink:0; margin-top:4px;"></div>
+          <div>
+            <div style="font-size:13px; font-weight:700; margin-bottom:4px;">Reputation & Settlement</div>
+            <div style="font-size:12px; color:var(--muted); line-height:1.6;">Every deal outcome updates both parties' on-chain reputation. Good actors are rewarded. Bad ones are visible.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="deal-preview">
+      <div style="margin-bottom:16px;">
+        <span style="font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted);">Example Deal</span>
+      </div>
+      <div class="deal-card">
+        <div class="deal-header">
+          <div class="deal-title">DeGods Season IV — WL Mint</div>
+          <div class="deal-chain">ETHEREUM</div>
+        </div>
+        <div class="deal-terms">
+          <div class="deal-term">
+            <span class="deal-term-label">Capital Required</span>
+            <span class="deal-term-value">2.5 ETH</span>
+          </div>
+          <div class="deal-term">
+            <span class="deal-term-label">Profit Split</span>
+            <span class="deal-term-value">60 / 40</span>
+          </div>
+          <div class="deal-term">
+            <span class="deal-term-label">Lock Period</span>
+            <span class="deal-term-value">72 HRS</span>
+          </div>
+          <div class="deal-term">
+            <span class="deal-term-label">Access Type</span>
+            <span class="deal-term-value" style="font-size:14px; letter-spacing:0.5px;">Guaranteed WL</span>
+          </div>
+        </div>
+        <div class="deal-parties">
+          <div class="party">
+            <div class="party-avatar">CP</div>
+            <div>
+              <div style="color:var(--white); font-weight:600; font-size:12px;">vault.eth</div>
+              <div class="deal-score">
+                <div class="score-dot active"></div>
+                <div class="score-dot active"></div>
+                <div class="score-dot active"></div>
+                <div class="score-dot active"></div>
+                <div class="score-dot"></div>
+              </div>
+            </div>
+          </div>
+          <div class="party-vs"></div>
+          <div class="party">
+            <div class="party-avatar">AH</div>
+            <div>
+              <div style="color:var(--white); font-weight:600; font-size:12px;">alpha_0x9f</div>
+              <div class="deal-score">
+                <div class="score-dot active"></div>
+                <div class="score-dot active"></div>
+                <div class="score-dot active"></div>
+                <div class="score-dot active"></div>
+                <div class="score-dot active"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second card preview -->
+      <div style="margin-top:16px; padding:24px; border:1px solid var(--border); opacity:0.5; position:relative; overflow:hidden;">
+        <div style="position:absolute; inset:0; background: linear-gradient(to bottom, transparent 0%, var(--dark2) 80%); pointer-events:none; z-index:1;"></div>
+        <div class="deal-header">
+          <div class="deal-title">Pudgy Penguins — Private Round</div>
+          <div class="deal-chain">BASE</div>
+        </div>
+        <div class="deal-terms">
+          <div class="deal-term">
+            <span class="deal-term-label">Capital Required</span>
+            <span class="deal-term-value">1.2 ETH</span>
+          </div>
+          <div class="deal-term">
+            <span class="deal-term-label">Profit Split</span>
+            <span class="deal-term-value">50 / 50</span>
+          </div>
+        </div>
+      </div>
+      <a href="#" class="btn-primary" style="margin-top:20px; display:inline-flex;">View All Deals <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="section" id="trust">
+  <div class="section-header">
+    <div>
+      <div class="section-label"><span>Trust Layer</span></div>
+      <h2 class="section-title">Built for<br>Accountability.</h2>
+    </div>
+  </div>
+  <div class="trust-grid">
+    <div class="trust-item">
+      <span class="trust-icon">🔒</span>
+      <h4>Escrow Protection</h4>
+      <p>Capital locks on-chain before any execution begins. Neither party can walk away with funds without completing their obligation.</p>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">⭐</span>
+      <h4>Reputation System</h4>
+      <p>Every completed deal updates your on-chain score. Bad actors become visible. Top performers get priority deal access.</p>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">📜</span>
+      <h4>Structured Terms</h4>
+      <p>No deal goes live without capital, split, timeline, and chain locked in. Every agreement is a verifiable contract.</p>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">🛡️</span>
+      <h4>Dispute Resolution</h4>
+      <p>If something goes wrong, admin intervention is available. Funds can be frozen. Disputes are resolved through structured review.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2>Ready to Bridge<br><span style="color:var(--gold);">Capital & Access?</span></h2>
+  <p>Join the infrastructure layer for Web3 launches. No DMs. No trust. Just deals.</p>
+  <div class="cta-group">
+    <a href="#" class="btn-primary">Launch App <span class="arrow">→</span></a>
+    <a href="#" class="btn-secondary">Read the Docs <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo-text" style="font-family:'Bebas Neue'; font-size:18px; letter-spacing:3px; color:var(--gold);">MintBridge</div>
+  <div class="footer-note">© 2025 MintBridge. Participation involves risk. Not financial advice.</div>
+  <ul class="footer-links">
+    <li><a href="#">Docs</a></li>
+    <li><a href="#">Terms</a></li>
+    <li><a href="#">Twitter</a></li>
+    <li><a href="#">Discord</a></li>
+  </ul>
+</footer>
+
+</body>
+</html>
